@@ -1,0 +1,18 @@
+{
+  "minified": "composer/2.0",
+  "packages": {
+    "demo/tool": [
+      {
+        "name": "demo/tool",
+        "version": "v1.1.0",
+        "dist": {
+          "type": "zip",
+          "url": "https://dist.example.invalid/demo.zip",
+          "reference": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "time": "2020-01-01T00:00:00+00:00",
+        "published-time": "2026-03-10T10:00:00+00:00"
+      }
+    ]
+  }
+}

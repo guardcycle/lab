@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: guardcycle/actions
-          ref: 87712214ccaa004d6d75dbab95be2ede3355f0dd3a8a739847e9f13f5aba4081
+          ref: 075c77c61b0b17d59ed1ad0fc85dcdb4b72c88842a320b5afb3788c54b53fa14
           path: actions
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: guardcycle/actions/dependency-cooldown@87712214ccaa004d6d75dbab95be2ede3355f0dd3a8a739847e9f13f5aba4081
+      - uses: guardcycle/actions/dependency-cooldown@075c77c61b0b17d59ed1ad0fc85dcdb4b72c88842a320b5afb3788c54b53fa14
         id: cooldown
         with:
           published-at: '2020-01-01T00:00:00Z'

@@ -1,0 +1,14 @@
+{
+  "name": "demo-leaf",
+  "time": {"1.0.0": "2026-03-10T10:00:00Z"},
+  "versions": {
+    "1.0.0": {
+      "name": "demo-leaf",
+      "version": "1.0.0",
+      "dist": {
+        "tarball": "https://registry.npmjs.org/demo-leaf/-/demo-leaf-1.0.0.tgz",
+        "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Guardcycle Lab
 
-An external consumer for Guardcycle’s first dependency review prototype. All artifacts are synthetic. URLs use the reserved `.invalid` domain. Run the tests without installing any of the example packages.
+An external consumer for Guardcycle’s dependency review prototype. All artifacts are synthetic. The mixed scenarios use public URL formats with an in-memory registry and disable live fetch. Run the tests without installing any example packages.
 
 ## Reproduce the checks
 
@@ -22,6 +22,9 @@ With a different checkout path, pass it as the first argument to the script and 
 | Boundary | Both releases pass at exactly 72 hours. |
 | Missing catalog row | Both report `incomplete` with `missing-evidence`. |
 | Changed origin | Both report `block` with `artifact-mismatch`. |
+| Public and private together | One simulated lookup supplies the public date. The new unlisted package makes coverage incomplete and the fresh public release still blocks. |
+
+Each mixed case reads a trusted `public-packages.json` and an independent `metadata.json` response next to the fixture. The test asserts the complete list of requests. Even the unlisted npm entry looks like a public registry download. Never use these synthetic policies for live lookups.
 
 For a time-independent CLI comparison, run `node ../actions/src/cli.mjs projects/php/composer/base/composer.lock projects/php/composer/candidate/composer.lock projects/php/composer/releases.json`. The CLI uses the actual wall clock, so past fixtures can pass. Use the script above to reproduce the original 70 hours remaining.
 
