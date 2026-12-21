@@ -1,0 +1,16 @@
+{
+  "packages": [
+    {
+      "name": "demo/tool",
+      "type": "library",
+      "version": "v1.0.0",
+      "dist": {
+        "type": "zip",
+        "url": "https://dist.example.invalid/demo.zip",
+        "reference": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "time": "2020-01-01T00:00:00+00:00"
+    }
+  ],
+  "packages-dev": []
+}
