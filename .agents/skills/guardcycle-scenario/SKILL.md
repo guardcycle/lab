@@ -1,14 +1,12 @@
 ---
 name: guardcycle-scenario
-description: Use when reproducing a Guardcycle consumer regression or adding an npm or Composer lab scenario with synthetic lockfiles.
+description: Use to verify or extend the public npm or Composer consumer examples or update the engine pin in the consumer workflow.
 ---
 
-# Add a consumer regression
+# Demonstrate one public behavior
 
-Keep base and candidate snapshots separate in `projects/<language>/<manager>/`. Use an independent `releases.json` with reserved `.invalid` origins. Never install fixtures or derive trusted timestamps from a candidate lock.
-
-1. Add the expected behavior to `test/lab.test.mjs` before extending `scripts/check.mjs`.
-2. Assert the decision, component, coverage and exact rule. For example, removing the row for `npm:demo-leaf@1.0.0` must yield `incomplete` with `missing-evidence`. A thrown exception is a harness failure.
-3. Run `node scripts/check.mjs ../actions npm` or the Composer equivalent, then `node --test`. If a candidate pin changes, check both external references in the workflow.
-
-A fixture's historical clock belongs only in the consumer harness. Keep a separate smoke check that invokes the actual action with wall time.
+1. Compare the requested behavior with [existing examples](../../../README.md). If an existing case covers it, run that case and report its evidence. Avoid adding another fixture.
+2. Review the engine checkout. For npm use `node scripts/check.mjs ../actions npm`. For Composer substitute `composer`. Reproduce the missing expectation in [the consumer tests](../../../test/lab.test.mjs) before editing [the harness](../../../scripts/check.mjs).
+3. Keep base and candidate locks separate under `projects/`. Use an independent catalog with reserved `.invalid` hosts. Never install fixtures or derive publication time from the proposed lock. The fixed clock belongs in the harness.
+4. Assert decision, coverage, checked count, component and rule. Missing evidence for `npm:demo-leaf@1.0.0` must yield `incomplete` and `missing-evidence`. A parser error is a test failure.
+5. For a pin update, change both the engine checkout and standalone action to the same reviewed full SHA. Run both managers and `node --test`. Report the engine SHA and distinguish library assertions from the wall-clock action invocation.

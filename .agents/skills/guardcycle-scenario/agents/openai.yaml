@@ -1,4 +1,4 @@
 interface:
-  display_name: "Guardcycle lab scenario"
-  short_description: "Reproduce a synthetic consumer regression"
-  default_prompt: "Use $guardcycle-scenario to add a deterministic lab regression for this dependency."
+  display_name: "Guardcycle consumer example"
+  short_description: "Prove a public behavior with one synthetic example"
+  default_prompt: "Use $guardcycle-scenario to identify an uncovered public behavior and verify it against the reviewed engine."
