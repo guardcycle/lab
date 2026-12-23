@@ -1,0 +1,12 @@
+{
+  "npm:demo-parent@2.0.0": {
+    "url": "https://registry.example.invalid/parent-2.0.0.tgz",
+    "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "publishedAt": "2026-02-01T00:00:00Z"
+  },
+  "npm:demo-leaf@1.0.0": {
+    "url": "https://registry.example.invalid/leaf-1.0.0.tgz",
+    "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "publishedAt": "2026-03-10T10:00:00Z"
+  }
+}

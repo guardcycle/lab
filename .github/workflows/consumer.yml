@@ -1,0 +1,50 @@
+name: Public consumer
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scenarios:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        ecosystem: [npm, composer]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: lab
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: guardcycle/actions
+          ref: 8537f4fbfd629ea4baeb50c1917b77c32eb889bdb7b4d5104139d81283d46364
+          path: actions
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - run: node scripts/check.mjs ../actions "$ECOSYSTEM"
+        working-directory: lab
+        env:
+          ECOSYSTEM: ${{ matrix.ecosystem }}
+      - if: matrix.ecosystem == 'npm'
+        run: node --test
+        working-directory: lab
+  action:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: guardcycle/actions/dependency-cooldown@8537f4fbfd629ea4baeb50c1917b77c32eb889bdb7b4d5104139d81283d46364
+        id: cooldown
+        with:
+          published-at: '2020-01-01T00:00:00Z'
+      - run: test "$DECISION" = pass && test "$ELIGIBLE" = '2020-01-04T00:00:00.000Z'
+        env:
+          DECISION: ${{ steps.cooldown.outputs.decision }}
+          ELIGIBLE: ${{ steps.cooldown.outputs.eligible-at }}

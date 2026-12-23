@@ -1,0 +1,4 @@
+interface:
+  display_name: "Guardcycle consumer example"
+  short_description: "Prove a public behavior with one synthetic example"
+  default_prompt: "Use $guardcycle-scenario to identify an uncovered public behavior and verify it against the reviewed engine."
